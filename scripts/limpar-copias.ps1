@@ -26,6 +26,13 @@ foreach ($tipo in $tipos) {
   $saem += @(Get-ChildItem -LiteralPath $backups -File | Where-Object { $_.Name -match $padrao } |
     Sort-Object Name -Descending | Select-Object -Skip $guardar)
 }
+# desde 10/12/2026 a copia dos dados fica fora da Area de Trabalho (que tem link publico)
+$dados = Join-Path (Split-Path (Split-Path $projeto -Parent) -Parent) 'Backups de Dados'
+if (Test-Path -LiteralPath $dados) {
+  $saem += @(Get-ChildItem -LiteralPath $dados -File |
+    Where-Object { $_.Name -match '^dados-ferramentas-[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json[.]gz$' } |
+    Sort-Object Name -Descending | Select-Object -Skip $guardar)
+}
 
 if ($saem.Count -eq 0) { Write-Host 'Nada para limpar.'; exit 0 }
 foreach ($arquivo in $saem) {
