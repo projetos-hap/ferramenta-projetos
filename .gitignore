@@ -1,0 +1,69 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.vinext/
+/out/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+next-env.d.ts
+/dist/
+/.wrangler/
+/outputs/
+/work/
+/.npm-cache/
+/site-package-stage/
+/site-package-stage-current/
+/*.tgz
+/public/status-report-projetos.pptx
+/push-sites-source.*.log
+
+# typescript incremental build cache
+tsconfig.tsbuildinfo
+
+# banco local de testes (copia de dados; nunca vai para o git)
+/.estado-local/
+
+# nunca enviar ao GitHub: dados, copias e segredos
+# carga antiga com dados reais (fica so neste computador e no historico local)
+/drizzle/0005_jira_projects_snapshot.sql
+/site-package-stage-*/
+*.xlsx
+*.xls
+*.csv
+*.zip
+*.bundle
+*.sqlite
+*.db
+*.key
+.dev.vars*
+CHAVE*.txt

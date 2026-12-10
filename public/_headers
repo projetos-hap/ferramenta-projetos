@@ -1,0 +1,9 @@
+# A plataforma é um arquivo único que muda a cada publicação. Sem isto o
+# navegador guarda a versão antiga e a pessoa continua vendo a tela de ontem
+# mesmo depois de um deploy — foi o que aconteceu com os cards que não abriam.
+/plataforma-projetos.html
+  Cache-Control: no-store, must-revalidate
+/manifest.json
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
