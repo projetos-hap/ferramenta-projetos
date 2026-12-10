@@ -1,6 +1,8 @@
-// Copia os DADOS das duas ferramentas (bancos D1 no Cloudflare) para um unico arquivo.
+// Copia os DADOS das quatro ferramentas (bancos D1 no Cloudflare) para um unico arquivo.
 // Somente leitura: apenas comandos SELECT. Nao usa "d1 export", que tira o banco do ar enquanto roda.
 // Uso: node scripts/exportar-dados.cjs "pasta de destino"
+// O destino deve ficar FORA da Area de Trabalho do OneDrive, que tem link publico.
+// Os arquivos enviados para assinatura (KV) nao entram: seguem a retencao de 14 dias.
 // Senhas (hash e sal) ficam de fora de proposito: na recuperacao, cada pessoa cria uma senha nova.
 const fs = require('fs');
 const os = require('os');
@@ -11,10 +13,12 @@ const { spawnSync } = require('child_process');
 const BANCOS = [
   { nome: 'site-creator-d1', id: '84ad8389-b00a-4a45-92d1-fb0544042eda' },
   { nome: 'acompanhe-demandas-db', id: 'd704b09a-de71-4685-a3fa-82e8d3ba376e' },
+  { nome: 'consulta-agendas-db', id: '02de1667-1774-4b07-bb08-4fe3baf95468' },
+  { nome: 'assinaturas-db', id: 'd0dfc175-0693-4d9b-83dd-4de94147b670' },
 ];
 const COLUNAS_FORA = ['senha_hash', 'sal', 'password_hash', 'password_salt'];
 // tabelas com imagens/anexos em texto: poucas linhas por consulta
-const PAGINA_PEQUENA = ['card_evidences', 'user_photos'];
+const PAGINA_PEQUENA = ['card_evidences', 'user_photos', 'base'];
 
 const destino = process.argv[2];
 if (!destino || !fs.existsSync(destino)) { console.error('Informe uma pasta de destino que exista.'); process.exit(1); }
